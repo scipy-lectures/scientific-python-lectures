@@ -20,14 +20,8 @@ html: $(ENV_STAMP)
 
 jl: $(ENV_STAMP)
 	# Jupyter-lite files for book build.
-	rm -rf $(JL_DIR)
-	mkdir $(JL_DIR)
-	cp -r data images $(JL_DIR)
-	$(PYTHON) _scripts/process_notebooks.py $(JL_DIR)
-	$(PYTHON) -m jupyter lite build \
-		--contents $(abspath $(JL_DIR)) \
-		--output-dir $(abspath $(BUILD_DIR))/interact \
-		--lite-dir $(abspath $(JL_DIR))
+	$(PIP_INSTALL_CMD) -r jl-build-requirements.txt
+	jljb-write-dir $(BUILD_DIR)/interact data images --jl-tmp $(JL_DIR)
 
 lint: $(ENV_STAMP)
 	$(BIN)pre-commit run --all-files --show-diff-on-failure --color always
