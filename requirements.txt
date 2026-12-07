@@ -24,3 +24,5 @@ jupytext
 jupyterlab_myst
 # For glue markup in notebooks.
 myst_nb
+# sklearn.feature_extraction depends on joblib
+joblib
