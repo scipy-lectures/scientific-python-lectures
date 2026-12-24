@@ -55,10 +55,11 @@ subsequent builds will be faster.
 
 ### Requirements
 
-Build requirements are listed in the
-{download}`requirements file <requirements.txt>`:
+The {download}`build requirements <build_requirements.txt>` include the
+{download}`notebook dependencies <requirements.txt>` via `-r requirements.txt`
+and add the tools needed to build the lectures.
 
-```{literalinclude} requirements.txt
+```{literalinclude} build_requirements.txt
 
 ```
 
