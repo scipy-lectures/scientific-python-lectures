@@ -251,7 +251,8 @@ d = np.diag(np.array([1, 2, 3, 4]))
 d
 ```
 
-- {mod}`numpy.random`: random numbers (Mersenne Twister PRNG):
+- {mod}`numpy.random`: random numbers. The generator returned by
+  `default_rng` currently uses PCG64:
 
 ```{code-cell}
 rng = np.random.default_rng(27446968)
