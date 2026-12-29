@@ -61,17 +61,8 @@ The script has been executed. Moreover the variables defined in the
 script (such as `message`) are now available inside the interpreter's
 namespace.
 
-::: {note}
-:class: dropdown
-
-Other interpreters also offer the possibility to execute scripts
-(e.g., `execfile` in the plain Python interpreter, etc.).
-:::
-
-It is also possible In order to execute this script as a _standalone
-program_, by executing the script inside a shell terminal (Linux/Mac
-console or cmd Windows console). For example, if we are in the same
-directory as the test.py file, we can execute this in a console:
+You can also run the script as a _standalone program_. In a terminal,
+change to the directory containing `test.py` and run:
 
 ```bash
 $ python test.py
