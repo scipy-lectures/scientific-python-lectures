@@ -48,73 +48,82 @@ Valentin Haenel_
 
 ### How does Python compare to other solutions?
 
-::: {list-table} **Compiled languages (C, C++, Fortran ...)**
+::: {list-table} **Compiled languages (C, C++, Fortran, Rust, ...)**
 
 - - Pros
-  - Very fast. For heavy computations, it’s difficult to outperform these
-    languages.
+  - Very fast. For heavy numerical computations, it is difficult to outperform
+    compiled code.
 - - Cons
-  - Painful usage: no interactivity during development, mandatory compilation
-    steps, verbose syntax, manual memory management. These are **difficult
-    languages** for non programmers.
+  - Higher friction for exploratory work: mandatory compilation steps, less
+    interactive development, more verbose syntax, and manual memory management
+    in C, C++, and Fortran. These languages have a steeper learning curve for
+    non-programmers.
 
 :::
 
-::: {list-table} **Matlab scripting language**
+::: {list-table} **MATLAB scripting language**
 
 - - Pros
-  - - Very rich collection of libraries with numerous algorithms, for many
-      different domains. Fast execution because these libraries are often
-      written in a compiled language.
-    - Pleasant development environment: comprehensive and help, integrated
-      editor, etc.
+  - - Very rich collection of domain-specific toolboxes with mature algorithms.
+      Fast execution because core routines are implemented in compiled code.
+    - Integrated development environment with comprehensive built-in
+      documentation and help.
     - Commercial support is available.
 - - Cons
-  - - Base language is quite poor and can become restrictive for advanced
-      users.
-    - Not free and not everything is open sourced.
+  - - General-purpose programming features are more limited than in modern
+      general-purpose languages.
+    - Proprietary and paid, which can complicate sharing, reproducibility, and
+      deployment on shared clusters or cloud resources.
 
 :::
 
 ::: {list-table} **Julia**
 
 - - Pros
-  - - Fast code, yet interactive and simple to read and write.
-    - Easily connects to Python or C.
+  - - Designed for scientific computing: interactive, readable syntax with
+      just-in-time (JIT) compiled execution speed close to C and Fortran.
+    - Built-in package manager and strong interoperability with Python, C, and
+      Fortran.
 - - Cons
-  - - Ecosystem limited to numerical computing.
-    - Still young.
+  - - Smaller general-purpose ecosystem and community than Python outside
+      numerical and technical computing.
+    - Just-in-time compilation can introduce startup latency ("time to first
+      plot"), though precompilation has reduced this in recent releases.
 
 :::
 
-::: {list-table} **Other scripting languages:** Scilab, Octave, R, IDL, etc.
+::: {list-table} **Other scripting languages:** R, Octave, Scilab, IDL, etc.
 
 - - Pros
-  - - Open-source, free, or at least cheaper than Matlab.
-    - Some features can be very advanced (statistics in R, etc.)
+  - - Open-source and free (R, Octave, Scilab), or specialized for particular
+      domains.
+    - Very strong ecosystems in specific areas (for example, statistical
+      modeling and bioinformatics in R).
 - - Cons
-  - - Fewer available algorithms than in Matlab, and the language is not more
-      advanced.
-    - Some software are dedicated to one domain. Ex: Gnuplot to draw curves.
-      These programs are very powerful, but they are restricted to a single
-      type of usage, such as plotting.
+  - - Often narrower general-purpose ecosystems outside their primary domain
+      (for example, statistical computing for R or plotting for gnuplot).
 
 :::
 
 ::: {list-table} **Python**
 
 - - Pros
-  - - Very rich scientific computing libraries
-    - Well thought out language, allowing to write very readable and well
-      structured code: we “code what we think”.
-    - Many libraries beyond scientific computing (web server, serial port
-      access, etc.)
-    - Free and open-source software, widely spread, with a vibrant community.
-    - A variety of powerful environments to work in, such as IPython, Spyder,
-      Jupyter notebooks, Pycharm, Visual Studio Code |
+  - - Very rich scientific computing ecosystem (NumPy, SciPy, Matplotlib,
+      pandas, scikit-learn, and many domain libraries).
+    - Readable, general-purpose language well suited to both exploratory
+      analysis and maintainable software: we “code what we think”.
+    - Broad library ecosystem beyond scientific computing (data engineering,
+      web APIs, machine learning, hardware control, automation).
+    - Free and open-source software, widely adopted, with a large scientific
+      community.
+    - Wide choice of interactive environments and editors, including IPython,
+      JupyterLab, Spyder, PyCharm, and Visual Studio Code.
 - - Cons
-  - - Not all the algorithms that can be found in more specialized software or
-      toolboxes.
+  - - Pure Python loops are much slower than compiled code, so
+      performance-critical kernels rely on vectorized array operations or
+      compiled extensions (C, C++, Fortran, Cython, Rust, or Numba).
+    - Some highly specialized algorithms or commercial toolboxes remain more
+      established in domain-specific software.
 
 :::
 
@@ -122,7 +131,7 @@ Valentin Haenel_
 
 ### The scientific Python ecosystem
 
-Unlike Matlab, or R, Python does not come with a pre-bundled set
+Unlike MATLAB or R, Python does not come with a pre-bundled set
 of modules for scientific computing. Below are the basic building blocks
 that can be combined to obtain a scientific computing environment:
 
@@ -193,23 +202,78 @@ and many more packages not documented in the Scientific Python Lectures.
 import numpy as np
 ```
 
+(installing-working-environment)=
+
 ## Before starting: Installing a working environment
 
-Python comes in many flavors, and there are many ways to install it.
-However, we recommend to install a scientific-computing distribution,
-that comes readily with optimized versions of scientific modules.
+To follow these lectures cleanly without interfering with your operating
+system's Python installation, we recommend creating an isolated **virtual
+environment** and installing the scientific Python packages inside it.
 
-**Under Linux**
+### Quickstart with `venv` and `pip`
 
-If you have a recent distribution, most of the tools are probably
-packaged, and it is recommended to use your package manager.
+1. Install Python 3 from [python.org](https://www.python.org/downloads/) (or
+   your operating system's package manager).
+2. Create and activate a dedicated virtual environment using Python's built-in
+   [`venv`](https://docs.python.org/3/library/venv.html) module:
 
-**Other systems**
+   ```bash
+   python -m venv spl-env
 
-There are several fully-featured scientific Python distributions:
+   # Activate on Linux / macOS:
+   source spl-env/bin/activate
 
-- [Anaconda](https://www.anaconda.com/download)
-- [WinPython](https://winpython.github.io)
+   # Activate on Windows (PowerShell):
+   spl-env\Scripts\Activate.ps1
+   ```
+
+3. Install the core packages used in the introductory chapters:
+
+   ```bash
+   python -m pip install ipython jupyterlab numpy scipy matplotlib
+   ```
+
+   To run the examples across all chapters (including pandas, scikit-learn,
+   scikit-image, sympy, statsmodels, and seaborn), download the lecture
+   {download}`requirements.txt <../requirements.txt>` file and run:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+::: {note}
+:class: dropdown
+
+If you prefer a single fast tool that manages both Python versions and virtual
+environments, [`uv`](https://docs.astral.sh/uv/) is a widely adopted
+alternative to `venv` and `pip`:
+
+```bash
+uv venv
+uv pip install ipython jupyterlab numpy scipy matplotlib
+```
+
+:::
+
+### Alternative: Conda-based environments (`miniforge` or `pixi`)
+
+If your work also depends on compiled non-Python libraries (for example, GDAL,
+HDF5, or Fortran/C toolchains), community-maintained `conda-forge` tools such
+as [Miniforge](https://conda-forge.org/download/) or
+[Pixi](https://pixi.prefix.dev/) manage Python and system libraries together:
+
+```bash
+conda create -n spl-env python ipython jupyterlab numpy scipy matplotlib
+conda activate spl-env
+```
+
+:::{admonition} See also
+
+- [Scientific Python Development Environment guide](https://learn.scientific-python.org/development/tutorials/dev-environment/)
+  for detailed setup instructions across macOS, Linux, and Windows.
+- [Installing Jupyter](https://jupyter.org/install) for working with
+  JupyterLab and Jupyter Notebook.
+  :::
 
 +++
 
@@ -282,8 +346,8 @@ will get you far. Here are several good easy-to-use editors:
 - [Visual Studio Code](https://code.visualstudio.com/docs/languages/python):
   integrates a Python console, notebooks, a debugger, ...
 
-Some of these are shipped by the various scientific Python distributions,
-and you can find them in the menus.
+You can install any of these editors separately and configure them to use the
+virtual environment you created above.
 
 As an exercise, create a file `my_file.py` in a code editor, and add the
 following lines:
@@ -432,7 +496,7 @@ In [4]: %debug
 ipdb>
 ```
 
-(where `ipnb` is the debugger prompt).
+(where `ipdb` is the debugger prompt).
 
 :::{seealso}
 {ref}`Chapter on debugging <debugging-chapter>`

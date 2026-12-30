@@ -13,20 +13,21 @@ kernelspec:
 
 # First steps
 
-Start the **Ipython** shell (an enhanced interactive Python shell):
+Once you have set up and activated your
+[working environment](installing-working-environment), start the **IPython**
+shell (an enhanced interactive Python shell):
 
-- by typing "ipython" from a Linux/Mac terminal, or from the Windows cmd shell,
-- **or** by starting the program from a menu, e.g. the [Anaconda Navigator],
-  the [Python(x,y)] menu if you have installed one of these
-  scientific-Python suites.
+- by typing `ipython` in a Linux, macOS, or Windows terminal,
+- **or** by opening a [Jupyter notebook](interactive-work) (`jupyter lab`) or
+  the integrated terminal in an editor such as Visual Studio Code or Spyder.
 
 ::: {note}
 :class: dropdown
 
-If you don't have Ipython installed on your computer, other Python
+If you don't have IPython installed on your computer, other Python
 shells are available, such as the plain Python shell started by
-typing "python" in a terminal, or the Idle interpreter. However, we
-advise to use the Ipython shell because of its enhanced features,
+typing `python` in a terminal, or the IDLE interpreter. However, we
+advise to use the IPython shell because of its enhanced features,
 especially for interactive scientific computing.
 :::
 
@@ -92,6 +93,3 @@ integers (`b=2*a`) are coded natively in Python, and so are some
 operations on strings such as additions and multiplications, which
 amount respectively to concatenation and repetition.
 :::
-
-[anaconda navigator]: https://anaconda.org/anaconda/anaconda-navigator
-[python(x,y)]: https://python-xy.github.io/
